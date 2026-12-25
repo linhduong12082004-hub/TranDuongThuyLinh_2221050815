@@ -1,0 +1,6 @@
+@model DemoMVC.Models.Language
+@{ ViewData["Title"] = "Them ngoai ngu"; }
+<div class="page-heading"><div><nav class="breadcrumb">Ngoai ngu / Them moi</nav><h1>Them ngoai ngu</h1></div></div>
+<form asp-action="Create" method="post" class="content-card form-grid">
+<div class="field-grid"><div><label asp-for="Code"></label><input asp-for="Code" class="form-control" /><span asp-validation-for="Code" class="text-danger"></span></div><div><label asp-for="Name"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div><div class="field-span"><label asp-for="Description"></label><textarea asp-for="Description" class="form-control"></textarea></div><div class="field-span"><div class="form-check"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label"></label></div></div></div>
+<div class="form-actions"><a asp-action="Index" class="btn btn-outline-secondary">Huy</a><button class="btn btn-primary">Luu</button></div></form>

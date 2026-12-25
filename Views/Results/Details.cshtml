@@ -1,0 +1,4 @@
+@model DemoMVC.Models.ExamResult
+@{ViewData["Title"]="Chi tiet ket qua";}
+<div class="page-heading"><div><nav class="breadcrumb">Ket qua / @Model.Code</nav><h1>@Model.ExamRegistration?.Candidate?.FullName</h1></div><a asp-action="Index" class="btn btn-outline-secondary">Quay lai</a></div>
+<div class="content-card"><div class="metric-grid"><div class="metric-card"><span>Nghe</span><strong>@Model.ListeningScore</strong></div><div class="metric-card"><span>Noi</span><strong>@Model.SpeakingScore</strong></div><div class="metric-card"><span>Doc</span><strong>@Model.ReadingScore</strong></div><div class="metric-card"><span>Viet</span><strong>@Model.WritingScore</strong></div></div><p>Diện tích tổng điểm minh họa: <strong>@Model.TotalScore/100</strong>. Nhãn kết quả: <strong>@Model.ResultLabel</strong>.</p><p class="text-muted">@Model.Note</p></div>

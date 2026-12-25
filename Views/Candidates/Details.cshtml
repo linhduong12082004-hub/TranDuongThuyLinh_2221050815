@@ -1,0 +1,15 @@
+@model DemoMVC.Models.Candidate
+@{ ViewData["Title"] = "Chi tiet thi sinh"; }
+<div class="page-heading"><div><nav class="breadcrumb">Thi sinh / Ho so</nav><h1>@Model.FullName</h1></div><a asp-action="Index" class="btn btn-outline-secondary">Quay lai</a></div>
+<div class="content-card">
+    <div class="detail-grid">
+        <div><span>Ma thi sinh</span><strong>@Model.CandidateCode</strong></div>
+        <div><span>Ngay sinh</span><strong>@Model.DateOfBirth?.ToString("dd/MM/yyyy")</strong></div>
+        <div><span>Gioi tinh</span><strong>@Model.Gender</strong></div>
+        <div><span>CCCD/CMND</span><strong>@Model.IdentityNumber</strong></div>
+        <div><span>Email</span><strong>@Model.Email</strong></div>
+        <div><span>So dien thoai</span><strong>@Model.PhoneNumber</strong></div>
+        <div><span>Don vi</span><strong>@Model.Organization</strong></div>
+        <div><span>Trang thai</span><strong>@(Model.IsActive ? "Hoat dong" : "Ngung hoat dong")</strong></div>
+    </div>
+</div>

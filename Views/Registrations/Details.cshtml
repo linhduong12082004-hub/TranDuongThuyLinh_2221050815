@@ -1,0 +1,4 @@
+@model DemoMVC.Models.ExamRegistration
+@{ViewData["Title"]="Chi tiet dang ky";}
+<div class="page-heading"><div><nav class="breadcrumb">Dang ky / @Model.Code</nav><h1>@Model.Candidate?.FullName</h1></div><a asp-action="Index" class="btn btn-outline-secondary">Quay lai</a></div>
+<div class="content-card"><div class="detail-grid"><div><span>Ma dang ky</span><strong>@Model.Code</strong></div><div><span>So bao danh</span><strong>@Model.RegistrationNumber</strong></div><div><span>Ky thi</span><strong>@Model.Exam?.Name</strong></div><div><span>Dot thi</span><strong>@Model.ExamSession?.Name</strong></div><div><span>Ngoai ngu</span><strong>@Model.Exam?.Language?.Name</strong></div><div><span>Trinh do</span><strong>@Model.Exam?.LanguageLevel?.Name</strong></div><div><span>Trang thai</span><strong>@Model.Status</strong></div><div><span>Ngay dang ky</span><strong>@Model.RegistrationDate.ToString("dd/MM/yyyy")</strong></div></div></div>

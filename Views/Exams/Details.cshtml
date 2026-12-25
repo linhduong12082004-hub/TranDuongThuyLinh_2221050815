@@ -1,0 +1,4 @@
+@model DemoMVC.Models.Exam
+@{ViewData["Title"]="Chi tiet ky thi";}
+<div class="page-heading"><div><nav class="breadcrumb">Ky thi / @Model.Code</nav><h1>@Model.Name</h1></div><a asp-action="Index" class="btn btn-outline-secondary">Quay lai</a></div>
+<div class="content-card"><div class="detail-grid"><div><span>Ma</span><strong>@Model.Code</strong></div><div><span>Ngoai ngu</span><strong>@Model.Language?.Name</strong></div><div><span>Trinh do</span><strong>@Model.LanguageLevel?.Name</strong></div><div><span>Trang thai</span><strong>@Model.Status</strong></div></div><hr/><h2>Dot thi</h2><table class="table"><thead><tr><th>Ma dot</th><th>Ten dot</th><th>Ngay thi</th><th>Dia diem</th><th>Trang thai</th></tr></thead><tbody>@foreach(var s in Model.Sessions){<tr><td>@s.Code</td><td>@s.Name</td><td>@s.ExamDate.ToString("dd/MM/yyyy")</td><td>@s.ExamLocation?.Name</td><td>@s.Status</td></tr>}</tbody></table></div>

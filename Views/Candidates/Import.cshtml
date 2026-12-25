@@ -1,0 +1,8 @@
+@{ViewData["Title"]="Nhap Excel thi sinh";}
+<div class="page-heading"><div><nav class="breadcrumb">Thi sinh / Import Excel</nav><h1>Nhap danh sach thi sinh</h1></div><a asp-action="ExcelTemplate" class="btn btn-outline-primary">Tai mau Excel</a></div>
+<form asp-action="Import" method="post" enctype="multipart/form-data" class="content-card">
+    @Html.AntiForgeryToken()
+    <div class="mb-3"><label class="form-label">Chon tep Excel .xlsx</label><input type="file" name="file" accept=".xlsx" class="form-control"/></div>
+    <p class="text-muted">Bản ghi trùng mã thí sinh hoặc CCCD/CMND sẽ được bỏ qua. Dữ liệu đã tồn tại không bị ghi đè.</p>
+    <div class="form-actions"><a asp-action="Index" class="btn btn-outline-secondary">Huy</a><button class="btn btn-primary">Kiem tra va nhap</button></div>
+</form>

@@ -1,0 +1,7 @@
+@model IReadOnlyCollection<DemoMVC.Models.Exam>
+@{ViewData["Title"]="Kỳ thi";}
+<div class="page-heading"><div><nav class="breadcrumb">Quản lý kỳ thi</nav><h1>Danh sách kỳ thi DEMO</h1></div><a asp-action="Export" class="btn btn-outline-primary">Xuất Excel</a></div>
+<form method="get" class="filter-bar"><input name="search" value="@ViewBag.Search" class="form-control" placeholder="Mã hoặc tên kỳ thi"/><input name="status" value="@ViewBag.Status" class="form-control" placeholder="Trạng thái"/><button class="btn btn-outline-primary">Tìm kiếm</button></form>
+<div class="content-card table-responsive"><table class="table table-hover"><thead><tr><th>Mã</th><th>Tên kỳ thi</th><th>Ngoại ngữ</th><th>Trình độ</th><th>Số đợt</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td><strong>@x.Code</strong></td><td>@x.Name</td><td>@x.Language?.Name</td><td>@x.LanguageLevel?.Name</td><td>@x.Sessions.Count</td><td><span class="status status-success">@x.Status</span></td><td><a asp-action="Details" asp-route-id="@x.Id" class="btn btn-sm btn-outline-secondary">Chi tiết</a></td></tr>}
+</tbody></table>@if(!Model.Any()){<div class="empty-state">Chưa có kỳ thi DEMO phù hợp.</div>}</div>

@@ -1,8 +1,29 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Tong quan";
 }
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="page-heading">
+    <div>
+        <nav class="breadcrumb">Trang chu</nav>
+        <h1>Tong quan</h1>
+    </div>
+</div>
+<div class="metric-grid">
+    <div class="metric-card"><span class="metric-label">Thi sinh</span><strong>@ViewBag.CandidateCount</strong></div>
+    <div class="metric-card"><span class="metric-label">Ngoai ngu</span><strong>@ViewBag.LanguageCount</strong></div>
+    <div class="metric-card"><span class="metric-label">Ky nang thi</span><strong>@ViewBag.SkillCount</strong></div>
+    <div class="metric-card"><span class="metric-label">Muc dat</span><strong>@ViewBag.AchievementCount</strong></div>
+</div>
+<div class="metric-grid">
+    <div class="metric-card"><span class="metric-label">Ky thi</span><strong>@ViewBag.ExamCount</strong></div>
+    <div class="metric-card"><span class="metric-label">Dot thi</span><strong>@ViewBag.SessionCount</strong></div>
+    <div class="metric-card"><span class="metric-label">Dang ky</span><strong>@ViewBag.RegistrationCount</strong></div>
+    <div class="metric-card"><span class="metric-label">Ket qua</span><strong>@ViewBag.ResultCount</strong></div>
+</div>
+<div class="metric-grid">
+    <div class="metric-card"><span class="metric-label">Phuc khao</span><strong>@ViewBag.AppealCount</strong></div>
+    <div class="metric-card"><span class="metric-label">Chung chi</span><strong>@ViewBag.CertificateCount</strong></div>
+</div>
+<div class="content-card">
+    <h2>Hoat dong bat dau su dung</h2>
+    <p>Du lieu hien tai duoc lay truc tiep tu co so du lieu. He thong chua cong bo ket qua neu chua co du lieu thi va chua duoc cau hinh phe duyet.</p>
 </div>

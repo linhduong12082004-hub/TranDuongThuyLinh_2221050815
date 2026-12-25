@@ -1,0 +1,8 @@
+@model DemoMVC.Models.Candidate
+@{ ViewData["Title"] = "Sua thi sinh"; }
+<div class="page-heading"><div><nav class="breadcrumb">Thi sinh / Cap nhat</nav><h1>Chinh sua ho so</h1></div></div>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="content-card form-grid">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_CandidateForm" model="Model" />
+    <div class="form-actions"><a asp-action="Index" class="btn btn-outline-secondary">Huy</a><button class="btn btn-primary" type="submit">Cap nhat</button></div>
+</form>

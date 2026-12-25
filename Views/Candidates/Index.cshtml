@@ -1,0 +1,51 @@
+@model IReadOnlyCollection<DemoMVC.Models.Candidate>
+@{
+    ViewData["Title"] = "Danh sach thi sinh";
+}
+<div class="page-heading">
+    <div>
+        <nav class="breadcrumb">Quan ly du lieu / Thi sinh</nav>
+        <h1>Danh sach thi sinh</h1>
+    </div>
+    @if (User.IsInRole("Administrator") || User.IsInRole("Manager") || User.IsInRole("ExamStaff"))
+    {
+        <div class="d-flex gap-2"><a class="btn btn-primary" asp-action="Create">+ Them thi sinh</a><a class="btn btn-outline-primary" asp-action="Import">Nhap Excel</a><a class="btn btn-outline-primary" asp-action="ExcelTemplate">Tai mau</a><a class="btn btn-outline-secondary" asp-action="Export">Xuat Excel</a></div>
+    }
+</div>
+<form method="get" class="filter-bar">
+    <input class="form-control" name="search" value="@ViewBag.Search" placeholder="Ma, ho ten, CCCD hoac so dien thoai" />
+    <select class="form-select" name="active">
+        <option value="">Tat ca trang thai</option>
+        <option value="true" selected="@(ViewBag.Active is true)">Dang hoat dong</option>
+        <option value="false" selected="@(ViewBag.Active is false)">Ngung hoat dong</option>
+    </select>
+    <button class="btn btn-outline-primary" type="submit">Tim kiem</button>
+</form>
+<div class="content-card table-responsive">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Ma thi sinh</th><th>Ho va ten</th><th>Ngay sinh</th><th>So dien thoai</th><th>Trang thai</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong>@item.CandidateCode</strong></td>
+                <td>@item.FullName</td>
+                <td>@item.DateOfBirth?.ToString("dd/MM/yyyy")</td>
+                <td>@item.PhoneNumber</td>
+                <td><span class="status @(item.IsActive ? "status-success" : "status-muted")">@(item.IsActive ? "Hoat dong" : "Ngung")</span></td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@item.Id">Chi tiet</a>
+                    @if (User.IsInRole("Administrator") || User.IsInRole("Manager") || User.IsInRole("ExamStaff"))
+                    {
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@item.Id">Sua</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (!Model.Any())
+    {
+        <div class="empty-state">Chua co ho so thi sinh phu hop.</div>
+    }
+</div>

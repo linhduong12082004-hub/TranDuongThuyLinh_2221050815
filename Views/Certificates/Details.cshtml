@@ -1,0 +1,4 @@
+@model DemoMVC.Models.CertificateIssue
+@{ViewData["Title"]="Chi tiet chung chi";}
+<div class="page-heading"><div><nav class="breadcrumb">Chung chi / @Model.Code</nav><h1>@Model.Code</h1></div><a asp-action="Index" class="btn btn-outline-secondary">Quay lai</a></div>
+<div class="content-card"><div class="detail-grid"><div><span>Thi sinh</span><strong>@Model.ExamResult?.ExamRegistration?.Candidate?.FullName</strong></div><div><span>Ma chung chi</span><strong>@Model.Code</strong></div><div><span>Muc dat</span><strong>@Model.AchievementLevel?.Name</strong></div><div><span>Trang thai</span><strong>@Model.Status</strong></div></div><hr/><p class="alert alert-warning mb-0"><strong>BẢN DEMO – KHÔNG CÓ GIÁ TRỊ PHÁP LÝ.</strong></p></div>

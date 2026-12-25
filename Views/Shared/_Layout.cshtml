@@ -1,47 +1,66 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - DemoMVC</title>
+    <title>@ViewData["Title"] - Quan ly ket qua thi CDR</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/DemoMVC.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">DemoMVC</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+    <aside class="app-sidebar">
+        <a class="brand" asp-controller="Home" asp-action="Index">
+            <span class="brand-mark">CDR</span>
+            <span>Quan ly thi ngoai ngu</span>
+        </a>
+        <nav class="sidebar-nav">
+            <div class="nav-section">TONG QUAN</div>
+            <a asp-controller="Home" asp-action="Index"><span>▦</span> Dashboard</a>
+            <div class="nav-section">QUAN LY DU LIEU</div>
+            <a asp-controller="Candidates" asp-action="Index"><span>◎</span> Danh sach thi sinh</a>
+            <a asp-controller="Languages" asp-action="Index"><span>文</span> Danh muc ngoai ngu</a>
+            <a href="#"><span>◫</span> Danh muc trinh do</a>
+            <a href="#"><span>◆</span> Danh muc ky nang thi</a>
+            <div class="nav-section">QUAN LY KY THI</div>
+            <a asp-controller="Exams" asp-action="Index"><span>▣</span> Ky thi va dot thi</a>
+            <a asp-controller="Registrations" asp-action="Index"><span>□</span> Ho so dang ky</a>
+            <div class="nav-section">KET QUa &amp; CHUNG CHI</div>
+            <a asp-controller="Results" asp-action="Index"><span>✎</span> Nhap diem thi</a>
+            <a asp-controller="Appeals" asp-action="Index"><span>↺</span> Phuc khao diem</a>
+            <a asp-controller="Certificates" asp-action="Index"><span>▤</span> Chung chi</a>
         </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+    </aside>
+    <div class="app-shell">
+        <header class="topbar">
+            <div>
+                <strong>HE THONG QUAN LY KET QUA THI CDR NGOAI NGU</strong>
+            </div>
+            <div class="topbar-actions">
+                <span class="notification">●</span>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span>@User.Identity.Name</span>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Dang xuat</button>
+                        </form>
+                }
+                else
+                {
+                    <span>Khach</span>
+                }
+            </div>
+        </header>
+        <main class="app-content">
+            @if (TempData["Success"] is string success)
+            {
+                <div class="alert alert-success">@success</div>
+            }
             @RenderBody()
         </main>
     </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - DemoMVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

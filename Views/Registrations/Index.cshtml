@@ -1,0 +1,5 @@
+@model IReadOnlyCollection<DemoMVC.Models.ExamRegistration>
+@{ViewData["Title"]="Dang ky du thi";}
+<div class="page-heading"><div><nav class="breadcrumb">Quan ly dang ky</nav><h1>Ho so dang ky DEMO</h1></div></div>
+<form method="get" class="filter-bar"><input name="search" value="@ViewBag.Search" class="form-control" placeholder="Mã, số báo danh hoặc thí sinh"/><input name="status" value="@ViewBag.Status" class="form-control" placeholder="Trạng thái"/><button class="btn btn-outline-primary">Tìm kiếm</button></form>
+<div class="content-card table-responsive"><table class="table table-hover"><thead><tr><th>Mã đăng ký</th><th>Số báo danh</th><th>Thí sinh</th><th>Kỳ thi</th><th>Đợt thi</th><th>Trạng thái</th><th></th></tr></thead><tbody>@foreach(var x in Model){<tr><td><strong>@x.Code</strong></td><td>@x.RegistrationNumber</td><td>@x.Candidate?.FullName</td><td>@x.Exam?.Name</td><td>@x.ExamSession?.Name</td><td>@x.Status</td><td><a asp-action="Details" asp-route-id="@x.Id" class="btn btn-sm btn-outline-secondary">Chi tiết</a></td></tr>}</tbody></table></div>
