@@ -1,0 +1,27 @@
+# Build output
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+
+# Test output
+TestResults/
+artifacts/
+
+# Local database
+*.db
+*.db-shm
+*.db-wal
+
+# Local configuration
+**/appsettings.Development.json
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.cache
